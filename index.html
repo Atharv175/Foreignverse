@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForeignVerse - Learn Japanese, German & French</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .hero-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .section-bg {
+            background: linear-gradient(to right, #f8fafc, #e2e8f0);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        .carousel-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.carousel-item.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.carousel-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+        .nav-active {
+            color: #3b82f6 !important;
+            border-bottom: 2px solid #3b82f6;
+        }
+    
+        
+    
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-blue-600">ForeignVerse</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#home" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-lg font-medium transition-colors">Home</a>
+                        <a href="#courses" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-lg  font-medium transition-colors">Courses</a>
+                        <a href="#about" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-lg  font-medium transition-colors">About Us</a>
+                        <a href="#join" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-lg  font-medium transition-colors">Join Us</a>
+                        <a href="#contact" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-lg  font-medium transition-colors">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-blue-600 focus:outline-none focus:text-blue-600">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t">
+                <a href="#home" class="nav-link block px-3 py-2 text-gray-700 hover:text-blue-600">Home</a>
+                <a href="#courses" class="nav-link block px-3 py-2 text-gray-700 hover:text-blue-600">Courses</a>
+                <a href="#about" class="nav-link block px-3 py-2 text-gray-700 hover:text-blue-600">About Us</a>
+                <a href="#join" class="nav-link block px-3 py-2 text-gray-700 hover:text-blue-600">Join Us</a>
+                <a href="#contact" class="nav-link block px-3 py-2 text-gray-700 hover:text-blue-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="min-h-screen">
+        <!-- Hero Section -->
+        <div class="bg-gray-50 py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <!-- Left Content -->
+                    <div class="text-left">
+                        <h1 class="text-5xl md:text-7xl font-bold text-gray-800 leading-tight mb-6">
+                            Speak the World — Learn 
+                            <span class="text-blue-500">Japanese,</span>
+                            <span class="text-black">German &</span>
+                            <span class="text-blue-500">French</span>
+                            <span class="text-gray-800">with Us!</span>
+                        </h1>
+                        <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                            Unlock global opportunities and cultural awareness through expert language training at ForeignVerse. Native-level instructors, affordable pricing, and flexible online + offline batches.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button class="bg-blue-500 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-600 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                                Book Free Demo
+                            </button>
+                            <button class="bg-white border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-lg font-semibold hover:border-blue-500 hover:text-blue-500 transition-all duration-300">
+                                Join Now
+                            </button>
+                        </div>
+                        
+                        <!-- Stats Section -->
+                        <div class="mt-12 flex items-center space-x-8">
+                            <div class="flex items-center space-x-3">
+                                <div class="bg-blue-500 text-white p-3 rounded-full">
+                                    <i class="fas fa-users text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-gray-800">100+</p>
+                                    <p class="text-sm text-gray-600">Students Enrolled</p>
+                                </div>
+                            </div>
+                           
+                        </div>
+                    </div>
+                    
+                    <!-- Right Image -->
+                    <div class="relative">
+                        <div class="relative overflow-hidden rounded-2xl shadow-2xl">
+                            <!-- Replace with your hero image: hero-image.jpg -->
+                            <img src="https://www.annees-de-pelerinage.com/wp-content/uploads/2017/04/Yakushi-ji-temple-nara-japan.jpg" 
+                                 alt="Students learning languages at ForeignVerse" 
+                                 class="w-full h-96 object-cover">
+                            <div class="absolute inset-0 bg-blue-600 bg-opacity-20"></div>
+                        </div>
+                        
+                        <!-- Floating Elements -->
+                        <div class="absolute -top-6 -right-6 bg-white p-4 rounded-xl shadow-lg animate-bounce">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                                <span class="text-sm font-semibold text-gray-700">Live Classes</span>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-star text-yellow-500"></i>
+                                <span class="text-sm font-semibold text-gray-700">4.9/5 Rating</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Image Carousel -->
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="relative overflow-hidden rounded-lg shadow-lg">
+                <div id="carousel" class="relative h-64 md:h-96">
+                    <!-- Carousel Slide 1 - Replace with carousel-1.jpg -->
+                    <div class="carousel-item active">
+                        <img src="gallery3.jpg" 
+                             alt="Modern Learning Environment" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <div class="text-white text-center">
+                                <i class="fas fa-graduation-cap text-6xl mb-4"></i>
+                                <h3 class="text-2xl font-bold">Modern Learning Environment</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Carousel Slide 2 - Replace with carousel-2.jpg -->
+                    <div class="carousel-item">
+                        <img src="gallery4.jpg" 
+                             alt="Interactive Classes" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <div class="text-white text-center">
+                                <i class="fas fa-users text-6xl mb-4"></i>
+                                <h3 class="text-2xl font-bold">Interactive Classes</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Carousel Slide 3 - Replace with carousel-3.jpg -->
+                    <div class="carousel-item">
+                        <img src="gallery5.jpg" 
+                             alt="Global Opportunities" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <div class="text-white text-center">
+                                <i class="fas fa-globe text-6xl mb-4"></i>
+                                <h3 class="text-2xl font-bold">Global Opportunities</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button id="prev-btn" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-50 hover:bg-opacity-75 rounded-full p-2 transition-all">
+                    <i class="fas fa-chevron-left text-gray-700"></i>
+                </button>
+                <button id="next-btn" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-50 hover:bg-opacity-75 rounded-full p-2 transition-all">
+                    <i class="fas fa-chevron-right text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Why Learn Foreign Language -->
+        <div class="section-bg py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">
+                    Why Learn a Foreign Language?
+                </h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-lg card-hover transition-all duration-300">
+                        <div class="text-center">
+                            <i class="fas fa-briefcase text-4xl text-blue-600 mb-4"></i>
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Career Opportunities</h3>
+                            <p class="text-gray-600">
+                                Unlock global job markets and enhance your professional profile with multilingual skills. Companies value employees who can communicate across cultures.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg card-hover transition-all duration-300">
+                        <div class="text-center">
+                            <i class="fas fa-globe-americas text-4xl text-green-600 mb-4"></i>
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Global Exposure</h3>
+                            <p class="text-gray-600">
+                                Travel with confidence, study abroad, and connect with people worldwide. Language opens doors to international experiences and adventures.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg card-hover transition-all duration-300">
+                        <div class="text-center">
+                            <i class="fas fa-heart text-4xl text-purple-600 mb-4"></i>
+                            <h3 class="text-xl font-bold text-gray-800 mb-4">Cultural Awareness</h3>
+                            <p class="text-gray-600">
+                                Gain deeper understanding of different cultures, traditions, and perspectives. Language learning broadens your worldview and enriches your life.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Why ForeignVerse -->
+        <div class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">
+                    Why Choose ForeignVerse?
+                </h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-chalkboard-teacher text-2xl text-blue-600"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">Native-Level Instructors</h3>
+                        <p class="text-gray-600">Learn from experienced teachers with native-level proficiency and cultural expertise.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-dollar-sign text-2xl text-green-600"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">Affordable Pricing</h3>
+                        <p class="text-gray-600">Quality education at competitive prices, making language learning accessible to everyone.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-purple-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-laptop text-2xl text-purple-600"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">Online + Offline</h3>
+                        <p class="text-gray-600">Flexible learning options with both online and in-person classes to suit your schedule.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-orange-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-users text-2xl text-orange-600"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">Small Batch Sizes</h3>
+                        <p class="text-gray-600">Personal attention with small class sizes ensuring effective learning and interaction.</p>
+                    </div>
+                </div>
+                <div class="text-center mt-12">
+                    <div class="bg-yellow-100 border-l-4 border-yellow-500 p-4 inline-block rounded">
+                        <p class="text-yellow-800 font-semibold">
+                            <i class="fas fa-gift mr-2"></i>
+                            Free Demo Classes Available!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="section-bg py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">
+                    What Our Students Say
+                </h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <div class="flex mb-4">
+                            <i class="fas fa-star text-yellow-500"></i>
+                            <i class="fas fa-star text-yellow-500"></i>
+                            <i class="fas fa-star text-yellow-500"></i>
+                            <i class="fas fa-star text-yellow-500"></i>
+                            <i class="fas fa-star text-yellow-500"></i>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            "ForeignVerse helped me land my dream job in Tokyo! The Japanese classes were interactive and the teachers were amazing."
+                        </p>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">
+                                R
+                            </div>
+                            <div class="ml-3">
+                                <p class="font-semibold">Rahul Sharma</p>
+                                <p class="text-sm text-gray-500">Japanese Student</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <div class="flex mb-4">
+                            <i class="fas fa-star text-yellow-500"></i>
+                            <i class="fas fa-star text-yellow-500"></i>
+                            <i class="fas fa-star text-yellow-500"></i>
+                            <i class="fas fa-star text-yellow-500"></i>
+                            <i class="fas fa-star text-yellow-500"></i>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            "The German course was comprehensive and well-structured. I cleared my A2 exam with flying colors!"
+                        </p>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-bold">
+                                P
+                            </div>
+                            <div class="ml-3">
+                                <p class="font-semibold">Priya Patel</p>
+                                <p class="text-sm text-gray-500">German Student</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <div class="flex mb-4">
+                            <i class="fas fa-star text-yellow-500"></i>
+                            <i class="fas fa-star text-yellow-500"></i>
+                            <i class="fas fa-star text-yellow-500"></i>
+                            <i class="fas fa-star text-yellow-500"></i>
+                            <i class="fas fa-star text-yellow-500"></i>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            "Learning French at ForeignVerse was a wonderful experience. The online classes were as good as offline ones!"
+                        </p>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold">
+                                A
+                            </div>
+                            <div class="ml-3">
+                                <p class="font-semibold">Anita Gupta</p>
+                                <p class="text-sm text-gray-500">French Student</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Page -->
+    <section id="courses" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">
+                Our Language Courses
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Japanese Course -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover transition-all duration-300">
+                    <div class="bg-red-500 text-white p-6 text-center">
+                        <i class="fas fa-torii-gate text-4xl mb-4"></i>
+                        <h3 class="text-2xl font-bold">Japanese</h3>
+                        <p class="text-red-100">日本語を学ぼう</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <div class="flex justify-between">
+                                <span class="font-semibold">Levels:</span>
+                                <span>Beginner to Advanced</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-semibold">Duration:</span>
+                                <span>6 months per level</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-semibold">Mode:</span>
+                                <span>Online & Offline</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-semibold">Fees:</span>
+                                <span class="text-green-600 font-bold">₹18,000</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded">
+                            <p class="text-yellow-800 font-semibold text-center">
+                                <i class="fas fa-gift mr-2"></i>
+                                Free Demo Class Available!
+                            </p>
+                        </div>
+                       <button class="enroll-btn w-full mt-6 bg-red-500 text-white py-3 rounded-lg font-semibold hover:bg-red-600 transition-colors">
+    Enroll Now
+</button>
+
+                    </div>
+                </div>
+
+                <!-- German Course -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover transition-all duration-300">
+                    <div class="bg-black text-white p-6 text-center">
+                        <i class="fas fa-beer text-4xl mb-4"></i>
+                        <h3 class="text-2xl font-bold">German</h3>
+                        <p class="text-gray-300">Deutsch lernen</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <div class="flex justify-between">
+                                <span class="font-semibold">Levels:</span>
+                                <span>A1 to C2</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-semibold">Duration:</span>
+                                <span>4 months per level</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-semibold">Mode:</span>
+                                <span>Online & Offline</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-semibold">Fees:</span>
+                                <span class="text-green-600 font-bold">₹15,000</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded">
+                            <p class="text-yellow-800 font-semibold text-center">
+                                <i class="fas fa-gift mr-2"></i>
+                                Free Demo Class Available!
+                            </p>
+                        </div>
+                       <button class="enroll-btn w-full mt-6 bg-black text-white py-3 rounded-lg font-semibold hover:bg-gray-800 transition-colors">
+    Enroll Now
+</button>
+                    </div>
+                </div>
+
+                <!-- French Course -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover transition-all duration-300">
+                    <div class="bg-blue-600 text-white p-6 text-center">
+                        <i class="fas fa-wine-glass text-4xl mb-4"></i>
+                        <h3 class="text-2xl font-bold">French</h3>
+                        <p class="text-blue-100">Apprendre le français</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <div class="flex justify-between">
+                                <span class="font-semibold">Levels:</span>
+                                <span>A1 to C2</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-semibold">Duration:</span>
+                                <span>4 months per level</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-semibold">Mode:</span>
+                                <span>Online & Offline</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-semibold">Fees:</span>
+                                <span class="text-green-600 font-bold">₹15,000</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded">
+                            <p class="text-yellow-800 font-semibold text-center">
+                                <i class="fas fa-gift mr-2"></i>
+                                Free Demo Class Available!
+                            </p>
+                        </div>
+                        <button class="enroll-btn w-full mt-6 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+    Enroll Now
+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Page -->
+    <section id="about" class="section-bg py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">
+                About ForeignVerse
+            </h2>
+            
+            <!-- About Content -->
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Our Story</h3>
+                    <p class="text-gray-600 mb-4">
+                        ForeignVerse is a modern language institute based in Indore, dedicated to making foreign language learning fun, effective, and accessible. We believe that language is the key to unlocking global opportunities and cultural understanding.
+                    </p>
+                    <p class="text-gray-600 mb-4">
+                        Our mission is to help students develop fluency in Japanese, German, and French through innovative teaching methods, experienced instructors, and a supportive learning environment. We combine traditional language teaching with modern technology to create an immersive learning experience.
+                    </p>
+                    <p class="text-gray-600">
+                        Whether you're learning for career advancement, travel, or personal enrichment, ForeignVerse is here to guide you on your language learning journey.
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <div class="aspect-w-16 aspect-h-9">
+                        <!-- Replace with your welcome video: welcome-video.mp4 -->
+                        <video controls class="w-full h-64 rounded-lg" poster="https://imaages.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+                            <source src="welcome-video.mp4" type="video/mp4">
+                            <div class="w-full h-64 bg-gradient-to-br from-blue-400 to-purple-600 rounded-lg flex items-center justify-center">
+                                <div class="text-white text-center">
+                                    <i class="fas fa-play-circle text-6xl mb-4"></i>
+                                    <p class="text-lg font-semibold">Welcome Video</p>
+                                    <p class="text-sm opacity-75">(Replace with welcome-video.mp4)</p>
+                                </div>
+                            </div>
+                        </video>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meet the Founders -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-center text-gray-800 mb-12">Meet the Founders</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-lg text-center">
+                        <!-- Replace with Pavan's photo: pavan-founder.jpg -->
+                        <div class="w-32 h-32 rounded-full mx-auto mb-6 overflow-hidden">
+                            <img src="ASD.jpg" 
+                                 alt="Pavan - Co-Founder" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">Pavan</h4>
+                        <p class="text-blue-600 mb-4">Director</p>
+                        <p class="text-gray-600">
+                            Passionate about languages and education, Pavan brings years of experience in language pedagogy and a vision for making quality language education accessible to everyone.
+                        </p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg text-center">
+                        <!-- Replace with Atharv's photo: atharv-founder.jpg -->
+                        <div class="w-32 h-32 rounded-full mx-auto mb-6 overflow-hidden">
+                            <img src="Profile1.jpg" 
+                                 alt="Atharv - Co-Founder" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">Atharv</h4>
+                        <p class="text-purple-600 mb-4">Co-Founder</p>
+                        <p class="text-gray-600">
+                            With a background in technology and education, Atharv focuses on creating innovative learning experiences that combine traditional teaching with modern methodologies.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mission & Vision -->
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Our Mission</h3>
+                    <p class="text-gray-600">
+                        To provide high-quality, affordable language education that empowers individuals to communicate effectively in a globalized world. We strive to create a supportive and engaging learning environment where students can achieve their language goals.
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Our Vision</h3>
+                    <p class="text-gray-600">
+                        To become the leading language institute in Central India, recognized for our innovative teaching methods, student success, and contribution to building a more connected and culturally aware society.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Gallery -->
+            <div>
+                <h3 class="text-2xl font-bold text-center text-gray-800 mb-12">Our Gallery</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Replace with gallery-1.jpg -->
+                    <div class="rounded-lg h-48 overflow-hidden shadow-lg">
+                        <img src="gallery1.jpg" 
+                             alt="Gallery Image 1" 
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <!-- Replace with gallery-2.jpg -->
+                    <div class="rounded-lg h-48 overflow-hidden shadow-lg">
+                        <img src="gallery2.jpg" 
+                             alt="Gallery Image 2" 
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <!-- Replace with gallery-3.jpg -->
+                    <div class="rounded-lg h-48 overflow-hidden shadow-lg">
+                        <img src="gallery3.jpg" 
+                             alt="Gallery Image 3" 
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <!-- Replace with gallery-4.jpg -->
+                    <div class="rounded-lg h-48 overflow-hidden shadow-lg">
+                        <img src="gallery4.jpg" 
+                             alt="Gallery Image 4" 
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <!-- Replace with gallery-5.jpg -->
+                    <div class="rounded-lg h-48 overflow-hidden shadow-lg">
+                        <img src="gallery5.jpg" 
+                             alt="Gallery Image 5" 
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <!-- Replace with gallery-6.jpg -->
+                    <div class="rounded-lg h-48 overflow-hidden shadow-lg">
+                        <img src="gallery6.jpg" 
+                             alt="Gallery Image 6" 
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Us / Registration Page -->
+    <section id="join" class="py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">
+                Join ForeignVerse
+            </h2>
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <div class="text-center mb-8">
+                    <p class="text-gray-600 text-lg">
+                        Ready to start your language learning journey? Fill out the form below and we'll get in touch with you!
+                    </p>
+                </div>
+              <!-- Updated Registration Form - Replace your existing form tag and add action/method -->
+<form id="registration-form" action="https://formspree.io/f/mldlplvj" method="POST" class="space-y-6">
+    <input type="hidden" name="_subject" value="New Registration - ForeignVerse">
+    <input type="hidden" name="_next" value="#join"> <!-- Optional: redirect after submit -->
+    
+    <div class="grid md:grid-cols-2 gap-6">
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+            <input type="text" id="fullName" name="Full Name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+            <input type="email" id="email" name="Email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        </div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+            <input type="tel" id="phone" name="Phone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Language *</label>
+            <select id="language" name="Preferred Language" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                <option value="">Select Language</option>
+                <option value="japanese">Japanese</option>
+                <option value="german">German</option>
+                <option value="french">French</option>
+            </select>
+        </div>
+    </div>
+    <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Mode *</label>
+        <div class="grid grid-cols-2 gap-4">
+            <label class="flex items-center">
+                <input type="radio" name="Preferred Mode" value="online" class="mr-2">
+                <span>Online Classes</span>
+            </label>
+            <label class="flex items-center">
+                <input type="radio" name="Preferred Mode" value="offline" class="mr-2">
+                <span>Offline Classes</span>
+            </label>
+        </div>
+    </div>
+    <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">Comments / Questions</label>
+        <textarea id="comments" name="Comments" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Tell us about your goals, schedule preferences, or any questions you have..."></textarea>
+    </div>
+    <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+        Submit Registration
+    </button>
+</form>
+                <div id="success-message" class="hidden mt-6 p-4 bg-green-100 border border-green-200 rounded-lg">
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                        <p class="text-green-800 font-semibold">Registration submitted successfully! We'll contact you soon.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="section-bg py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">
+                Contact Us
+            </h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Information -->
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Get In Touch</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                                <i class="fas fa-map-marker-alt text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-1">Address</h4>
+                                <p class="text-gray-600">582 Tilak Nagar Main Road<br>In front of HP Gas Agency<br>Indore, Madhya Pradesh</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                                <i class="fas fa-phone text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-1">Phone</h4>
+                                <p class="text-gray-600">+91 7999224999<br>+91 6262557166</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                                <i class="fas fa-envelope text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800 mb-1">Email</h4>
+                                <p class="text-gray-600">foreignverse11@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Media -->
+                    <div class="mt-8">
+                        <h4 class="font-semibold text-gray-800 mb-4">Follow Us</h4>
+                        <div class="flex space-x-4">
+                
+                            <a href="https://www.instagram.com/foreignverse?utm_source=ig_web_button_share_sheet&igsh=Z3Azb3AxbnFtMGhz" class="bg-pink-600 text-white p-3 rounded-lg hover:bg-pink-700 transition-colors">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Send us a Message</h3>
+                  <!-- Updated Contact Form - Replace your existing contact form -->
+<form id="contact-form" action="https://formspree.io/f/mdkdwdvo" method="POST" class="space-y-6">
+    <input type="hidden" name="_subject" value="New Contact Message - ForeignVerse">
+    <input type="hidden" name="_next" value="#contact">
+    
+    <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">Name *</label>
+        <input type="text" id="contactName" name="Name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+    </div>
+    <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+        <input type="email" id="contactEmail" name="Email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+    </div>
+    <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+        <input type="text" id="subject" name="Subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+    </div>
+    <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">Message *</label>
+        <textarea id="message" name="Message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Tell us how we can help you..."></textarea>
+    </div>
+    <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+        Send Message
+    </button>
+</form>
+                    <div id="contact-success" class="hidden mt-6 p-4 bg-green-100 border border-green-200 rounded-lg">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-600 mr-2"></i>
+                            <p class="text-green-800 font-semibold">Message sent successfully! We'll get back to you soon.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">ForeignVerse</h3>
+                    <p class="text-gray-300 mb-4">
+                        Empowering students to speak the world through quality language education.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-300 hover:text-white">Home</a></li>
+                        <li><a href="#courses" class="text-gray-300 hover:text-white">Courses</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-white">About Us</a></li>
+                        <li><a href="#join" class="text-gray-300 hover:text-white">Join Us</a></li>
+                        <li><a href="#contact" class="text-gray-300 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Languages</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Japanese</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">German</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">French</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p><i class="fas fa-map-marker-alt mr-2"></i>582 Tilak Nagar Main Road, Indore</p>
+                        <p><i class="fas fa-phone mr-2"></i>+91 7999224999</p>
+                        <p><i class="fas fa-envelope mr-2"></i>foreignverse11@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300">© ForeignVerse 2025. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/917999224999" class="floating-whatsapp" target="_blank">
+        <div class="bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-colors">
+            <i class="fab fa-whatsapp text-2xl"></i>
+        </div>
+    </a>
+
+    <!-- Modal Dialog -->
+<div id="demo-modal" class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 hidden">
+  <div class="bg-white rounded-lg shadow-lg p-8 w-full max-w-md relative">
+    <button id="close-modal" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+    <h3 class="text-2xl font-bold mb-4 text-center">Book Free Demo / Join Now</h3>
+    <form id="demo-form" action="https://formspree.io/f/xkgzvbnw" method="POST" class="space-y-4">
+      <input type="hidden" name="_subject" value="New Demo/Join Request from ForeignVerse Website">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+        <input type="text" name="Full Name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+        <input type="email" name="Email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Phone *</label>
+        <input type="tel" name="Phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Language</label>
+        <select name="Language" class="w-full px-4 py-2 border border-gray-300 rounded-lg">
+          <option value="">Select Language</option>
+          <option value="Japanese">Japanese</option>
+          <option value="German">German</option>
+          <option value="French">French</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Comments</label>
+        <textarea name="Comments" rows="2" class="w-full px-4 py-2 border border-gray-300 rounded-lg"></textarea>
+      </div>
+      <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+        Submit
+      </button>
+      <div id="modal-success" class="hidden mt-4 p-2 bg-green-100 text-green-800 rounded text-center">
+        Thank you! We'll contact you soon.
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Enrollment Modal -->
+<div id="enrollModal" class="fixed inset-0 bg-black bg-opacity-50 hidden justify-center items-center z-50">
+    <div class="bg-white p-6 rounded-lg max-w-sm text-center shadow-lg">
+        <h3 class="text-lg font-bold mb-4">Enrollment Information</h3>
+        <p class="text-gray-700">Please contact <strong>7999224999</strong> to get enrolled.</p>
+        <button onclick="closeModal()" class="mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+            OK
+        </button>
+    </div>
+</div>
+
+
+<script>
+  // Modal logic
+  const modal = document.getElementById('demo-modal');
+  const closeModal = document.getElementById('close-modal');
+  const demoForm = document.getElementById('demo-form');
+  const modalSuccess = document.getElementById('modal-success');
+
+  // Open modal on button click
+  document.querySelectorAll('button').forEach(btn => {
+    if (btn.textContent.trim() === 'Book Free Demo' || btn.textContent.trim() === 'Join Now') {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        modal.classList.remove('hidden');
+      });
+    }
+  });
+
+  // Close modal
+  closeModal.addEventListener('click', () => {
+    modal.classList.add('hidden');
+    demoForm.reset();
+    modalSuccess.classList.add('hidden');
+  });
+
+  // Optional: close modal on background click
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.classList.add('hidden');
+      demoForm.reset();
+      modalSuccess.classList.add('hidden');
+    }
+  });
+
+  // Show success message after submit (Formspree)
+  demoForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    fetch(demoForm.action, {
+      method: 'POST',
+      body: new FormData(demoForm),
+      headers: { 'Accept': 'application/json' }
+    }).then(response => {
+      if (response.ok) {
+        modalSuccess.classList.remove('hidden');
+        demoForm.reset();
+        setTimeout(() => {
+          modal.classList.add('hidden');
+          modalSuccess.classList.add('hidden');
+        }, 3000);
+      }
+    });
+  });
+</script>
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Active navigation highlighting
+        function updateActiveNav() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('nav-active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('nav-active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+        
+        // Carousel functionality
+        const carousel = document.getElementById('carousel');
+        const carouselItems = document.querySelectorAll('.carousel-item');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        
+        let currentSlide = 0;
+        
+        function showSlide(index) {
+            carouselItems.forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+            });
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % carouselItems.length;
+            showSlide(currentSlide);
+        }
+        
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + carouselItems.length) % carouselItems.length;
+            showSlide(currentSlide);
+        }
+        
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+        
+        // Auto-advance carousel
+        setInterval(nextSlide, 5000);
+        
+        // Registration form handling
+        const registrationForm = document.getElementById('registration-form');
+        const successMessage = document.getElementById('success-message');
+        
+        registrationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                language: document.getElementById('language').value,
+                mode: document.querySelector('input[name="mode"]:checked')?.value,
+                comments: document.getElementById('comments').value
+            };
+            
+            // Simulate form submission
+            console.log('Registration submitted:', formData);
+            
+            // Show success message
+            successMessage.classList.remove('hidden');
+            registrationForm.reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.add('hidden');
+            }, 5000);
+
+
+            
+        });
+
+        function openModal() {
+    const modal = document.getElementById('enrollModal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex'); // Add this line to make it visible
+}
+
+function closeModal() {
+    const modal = document.getElementById('enrollModal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex'); // Add this line for clean state
+}
+
+// Attach event listeners to all enroll buttons
+document.querySelectorAll('.enroll-btn').forEach(button => {
+    button.addEventListener('click', openModal);
+});
+
+     
+        
+        // Contact form handling
+        const contactForm = document.getElementById('contact-form');
+        const contactSuccess = document.getElementById('contact-success');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('contactName').value,
+                email: document.getElementById('contactEmail').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+            
+            // Simulate form submission
+            console.log('Contact form submitted:', formData);
+            
+            // Show success message
+            contactSuccess.classList.remove('hidden');
+            contactForm.reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                contactSuccess.classList.add('hidden');
+            }, 5000);
+        });
+        
+        // Initialize
+        updateActiveNav();
+    </script>
+</body>
+</html>
