@@ -3,9 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn Japanese, German, and French with ForeignVerse. Expert language training, native instructors, and flexible online/offline classes in Indore.">
+    <meta name="keywords" content="Japanese language, German language, French language, language learning, Indore, ForeignVerse, JLPT, Goethe, DELF, DALF">
     <title>ForeignVerse - Learn Japanese, German & French</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <style>
         .hero-bg {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -56,6 +60,131 @@
             color: #3b82f6 !important;
             border-bottom: 2px solid #3b82f6;
         }
+
+         .rotate-180 {
+        transform: rotate(180deg);
+        transition: transform 0.3s ease;
+    }
+    
+    .accordion-content {
+        transition: all 0.3s ease-in-out;
+        overflow: hidden;
+    }
+    
+    .accordion-content.hidden {
+        max-height: 0;
+        opacity: 0;
+    }
+    
+    .accordion-content:not(.hidden) {
+        max-height: 2000px;
+        opacity: 1;
+    }
+    
+    /* Roadmap Styles */
+    .roadmap-tab {
+        color: #6b7280;
+        background: transparent;
+    }
+    
+    .roadmap-tab.active {
+        color: #1f2937;
+        background: #f3f4f6;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .roadmap-tab:hover {
+        color: #374151;
+        background: #f9fafb;
+    }
+    
+    .roadmap-panel {
+        display: none;
+        animation: fadeIn 0.3s ease-in-out;
+    }
+    
+    .roadmap-panel.active {
+        display: block;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .roadmap-step {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .roadmap-step:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    
+    /* Exam Section Styles */
+    .exam-tab {
+        color: #6b7280;
+        background: transparent;
+    }
+    
+    .exam-tab.active {
+        color: #1f2937;
+        background: #ffffff;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .exam-tab:hover {
+        color: #374151;
+        background: #f9fafb;
+    }
+    
+    .exam-panel {
+        display: none;
+        animation: fadeIn 0.3s ease-in-out;
+    }
+    
+    .exam-panel.active {
+        display: block;
+    }
+    
+    /* Mobile Optimizations */
+    @media (max-width: 640px) {
+        .roadmap-step {
+            margin-bottom: 1rem;
+        }
+        
+        .roadmap-step .text-xs {
+            font-size: 0.7rem;
+        }
+        
+        .exam-tab {
+            font-size: 0.875rem;
+        }
+        
+        .floating-whatsapp {
+            bottom: 15px;
+            right: 15px;
+        }
+        
+        .floating-whatsapp .fab {
+            font-size: 1.5rem;
+        }
+    }
+    
+    /* Improve text readability on mobile */
+    @media (max-width: 768px) {
+        .text-xl {
+            font-size: 1.125rem;
+        }
+        
+        .text-2xl {
+            font-size: 1.5rem;
+        }
+        
+        .text-3xl {
+            font-size: 1.875rem;
+        }
+    }
     
         
     
@@ -105,7 +234,7 @@
                 <div class="grid lg:grid-cols-2 gap-12 items-center">
                     <!-- Left Content -->
                     <div class="text-left">
-                        <h1 class="text-5xl md:text-7xl font-bold text-gray-800 leading-tight mb-6">
+                        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-gray-800 leading-tight mb-6">
                             Speak the World — Learn 
                             <span class="text-blue-500">Japanese,</span>
                             <span class="text-black">German &</span>
@@ -125,7 +254,7 @@
                         </div>
                         
                         <!-- Stats Section -->
-                        <div class="mt-12 flex items-center space-x-8">
+                        <div class="mt-12 flex flex-col sm:flex-row items-start sm:items-center space-y-4 sm:space-y-0 sm:space-x-8">
                             <div class="flex items-center space-x-3">
                                 <div class="bg-blue-500 text-white p-3 rounded-full">
                                     <i class="fas fa-users text-xl"></i>
@@ -135,7 +264,15 @@
                                     <p class="text-sm text-gray-600">Students Enrolled</p>
                                 </div>
                             </div>
-                           
+                            <div class="flex items-center space-x-3">
+                                <div class="bg-green-500 text-white p-3 rounded-full">
+                                    <i class="fas fa-graduation-cap text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-gray-800">95%</p>
+                                    <p class="text-sm text-gray-600">Success Rate</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     
@@ -150,17 +287,17 @@
                         </div>
                         
                         <!-- Floating Elements -->
-                        <div class="absolute -top-6 -right-6 bg-white p-4 rounded-xl shadow-lg animate-bounce">
-                            <div class="flex items-center space-x-2">
-                                <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-                                <span class="text-sm font-semibold text-gray-700">Live Classes</span>
+                        <div class="absolute -top-2 -right-2 sm:-top-6 sm:-right-6 bg-white p-2 sm:p-4 rounded-xl shadow-lg animate-bounce">
+                            <div class="flex items-center space-x-1 sm:space-x-2">
+                                <div class="w-2 h-2 sm:w-3 sm:h-3 bg-green-500 rounded-full animate-pulse"></div>
+                                <span class="text-xs sm:text-sm font-semibold text-gray-700">Live Classes</span>
                             </div>
                         </div>
                         
-                        <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg">
-                            <div class="flex items-center space-x-2">
-                                <i class="fas fa-star text-yellow-500"></i>
-                                <span class="text-sm font-semibold text-gray-700">4.9/5 Rating</span>
+                        <div class="absolute -bottom-2 -left-2 sm:-bottom-6 sm:-left-6 bg-white p-2 sm:p-4 rounded-xl shadow-lg">
+                            <div class="flex items-center space-x-1 sm:space-x-2">
+                                <i class="fas fa-star text-yellow-500 text-xs sm:text-sm"></i>
+                                <span class="text-xs sm:text-sm font-semibold text-gray-700">4.9/5 Rating</span>
                             </div>
                         </div>
                     </div>
@@ -171,7 +308,7 @@
         <!-- Image Carousel -->
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="relative overflow-hidden rounded-lg shadow-lg">
-                <div id="carousel" class="relative h-64 md:h-96">
+                <div id="carousel" class="relative h-48 sm:h-64 md:h-96">
                     <!-- Carousel Slide 1 - Replace with carousel-1.jpg -->
                     <div class="carousel-item active">
                         <img src="gallery3.jpg" 
@@ -303,13 +440,507 @@
             </div>
         </div>
 
+        <!-- Learning Roadmap -->
+        <div class="py-16 bg-gradient-to-br from-blue-50 to-indigo-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-4">
+                    Your Learning Journey
+                </h2>
+                <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                    From beginner to expert - a clear path to fluency in Japanese, German, and French
+                </p>
+                
+                <!-- Language Tabs -->
+                <div class="flex justify-center mb-8">
+                    <div class="bg-white rounded-lg p-1 shadow-lg flex flex-col sm:flex-row">
+                        <button class="roadmap-tab active px-4 sm:px-6 py-3 rounded-md font-semibold transition-all text-sm sm:text-base" data-language="japanese">
+                            <i class="fas fa-torii-gate mr-1 sm:mr-2 text-red-500"></i>Japanese
+                        </button>
+                        <button class="roadmap-tab px-4 sm:px-6 py-3 rounded-md font-semibold transition-all text-sm sm:text-base" data-language="german">
+                            <i class="fas fa-beer mr-1 sm:mr-2 text-gray-800"></i>German
+                        </button>
+                        <button class="roadmap-tab px-4 sm:px-6 py-3 rounded-md font-semibold transition-all text-sm sm:text-base" data-language="french">
+                            <i class="fas fa-wine-glass mr-1 sm:mr-2 text-blue-600"></i>French
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Roadmap Content -->
+                <div class="roadmap-content">
+                    <!-- Japanese Roadmap -->
+                    <div id="japanese-roadmap" class="roadmap-panel active">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                            <div class="roadmap-step bg-white rounded-lg p-4 shadow-md border-l-4 border-red-500">
+                                <div class="text-center">
+                                    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <span class="text-red-600 font-bold">N5</span>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2">Beginner</h4>
+                                    <p class="text-sm text-gray-600 mb-2">3-4 months</p>
+                                    <div class="text-xs text-gray-500">
+                                        <p class="mb-1">• Hiragana & Katakana</p>
+                                        <p class="mb-1">• Basic grammar</p>
+                                        <p>• ~100 Kanji</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="roadmap-step bg-white rounded-lg p-4 shadow-md border-l-4 border-orange-500">
+                                <div class="text-center">
+                                    <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <span class="text-orange-600 font-bold">N4</span>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2">Elementary</h4>
+                                    <p class="text-sm text-gray-600 mb-2">6-8 months</p>
+                                    <div class="text-xs text-gray-500">
+                                        <p class="mb-1">• Verb conjugations</p>
+                                        <p class="mb-1">• Past tense</p>
+                                        <p>• ~300 Kanji</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="roadmap-step bg-white rounded-lg p-4 shadow-md border-l-4 border-yellow-500">
+                                <div class="text-center">
+                                    <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <span class="text-yellow-600 font-bold">N3</span>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2">Intermediate</h4>
+                                    <p class="text-sm text-gray-600 mb-2">10-12 months</p>
+                                    <div class="text-xs text-gray-500">
+                                        <p class="mb-1">• Complex sentences</p>
+                                        <p class="mb-1">• Conditionals</p>
+                                        <p>• ~600 Kanji</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="roadmap-step bg-white rounded-lg p-4 shadow-md border-l-4 border-green-500">
+                                <div class="text-center">
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <span class="text-green-600 font-bold">N2</span>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2">Advanced</h4>
+                                    <p class="text-sm text-gray-600 mb-2">1.5-2 years</p>
+                                    <div class="text-xs text-gray-500">
+                                        <p class="mb-1">• Business language</p>
+                                        <p class="mb-1">• Advanced grammar</p>
+                                        <p>• ~1000 Kanji</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="roadmap-step bg-white rounded-lg p-4 shadow-md border-l-4 border-purple-500">
+                                <div class="text-center">
+                                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <span class="text-purple-600 font-bold">N1</span>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2">Expert</h4>
+                                    <p class="text-sm text-gray-600 mb-2">2+ years</p>
+                                    <div class="text-xs text-gray-500">
+                                        <p class="mb-1">• Professional fluency</p>
+                                        <p class="mb-1">• Literature</p>
+                                        <p>• 2000+ Kanji</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- German Roadmap -->
+                    <div id="german-roadmap" class="roadmap-panel">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                            <div class="roadmap-step bg-white rounded-lg p-4 shadow-md border-l-4 border-gray-500">
+                                <div class="text-center">
+                                    <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <span class="text-gray-600 font-bold">A1</span>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2">Beginner</h4>
+                                    <p class="text-sm text-gray-600 mb-2">3-4 months</p>
+                                    <div class="text-xs text-gray-500">
+                                        <p class="mb-1">• Alphabet & pronunciation</p>
+                                        <p class="mb-1">• Basic grammar</p>
+                                        <p>• Common verbs</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="roadmap-step bg-white rounded-lg p-4 shadow-md border-l-4 border-blue-500">
+                                <div class="text-center">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <span class="text-blue-600 font-bold">A2</span>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2">Elementary</h4>
+                                    <p class="text-sm text-gray-600 mb-2">6-8 months</p>
+                                    <div class="text-xs text-gray-500">
+                                        <p class="mb-1">• Verb conjugations</p>
+                                        <p class="mb-1">• Modal verbs</p>
+                                        <p>• Cases basics</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="roadmap-step bg-white rounded-lg p-4 shadow-md border-l-4 border-green-500">
+                                <div class="text-center">
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <span class="text-green-600 font-bold">B1</span>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2">Intermediate</h4>
+                                    <p class="text-sm text-gray-600 mb-2">10-12 months</p>
+                                    <div class="text-xs text-gray-500">
+                                        <p class="mb-1">• Complex sentences</p>
+                                        <p class="mb-1">• All 4 cases</p>
+                                        <p>• Past tenses</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="roadmap-step bg-white rounded-lg p-4 shadow-md border-l-4 border-yellow-500">
+                                <div class="text-center">
+                                    <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <span class="text-yellow-600 font-bold">B2</span>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2">Advanced</h4>
+                                    <p class="text-sm text-gray-600 mb-2">1.5-2 years</p>
+                                    <div class="text-xs text-gray-500">
+                                        <p class="mb-1">• Passive voice</p>
+                                        <p class="mb-1">• Business German</p>
+                                        <p>• Idioms</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="roadmap-step bg-white rounded-lg p-4 shadow-md border-l-4 border-purple-500">
+                                <div class="text-center">
+                                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <span class="text-purple-600 font-bold">C1</span>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2">Expert</h4>
+                                    <p class="text-sm text-gray-600 mb-2">2+ years</p>
+                                    <div class="text-xs text-gray-500">
+                                        <p class="mb-1">• Native fluency</p>
+                                        <p class="mb-1">• Literature</p>
+                                        <p>• Professional</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- French Roadmap -->
+                    <div id="french-roadmap" class="roadmap-panel">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                            <div class="roadmap-step bg-white rounded-lg p-4 shadow-md border-l-4 border-blue-500">
+                                <div class="text-center">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <span class="text-blue-600 font-bold">A1</span>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2">Beginner</h4>
+                                    <p class="text-sm text-gray-600 mb-2">3-4 months</p>
+                                    <div class="text-xs text-gray-500">
+                                        <p class="mb-1">• Alphabet & accents</p>
+                                        <p class="mb-1">• Basic grammar</p>
+                                        <p>• Common verbs</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="roadmap-step bg-white rounded-lg p-4 shadow-md border-l-4 border-indigo-500">
+                                <div class="text-center">
+                                    <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <span class="text-indigo-600 font-bold">A2</span>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2">Elementary</h4>
+                                    <p class="text-sm text-gray-600 mb-2">6-8 months</p>
+                                    <div class="text-xs text-gray-500">
+                                        <p class="mb-1">• Past tense</p>
+                                        <p class="mb-1">• Future tense</p>
+                                        <p>• Object pronouns</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="roadmap-step bg-white rounded-lg p-4 shadow-md border-l-4 border-green-500">
+                                <div class="text-center">
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <span class="text-green-600 font-bold">B1</span>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2">Intermediate</h4>
+                                    <p class="text-sm text-gray-600 mb-2">10-12 months</p>
+                                    <div class="text-xs text-gray-500">
+                                        <p class="mb-1">• Complex sentences</p>
+                                        <p class="mb-1">• Imperfect tense</p>
+                                        <p>• Relative pronouns</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="roadmap-step bg-white rounded-lg p-4 shadow-md border-l-4 border-yellow-500">
+                                <div class="text-center">
+                                    <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <span class="text-yellow-600 font-bold">B2</span>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2">Advanced</h4>
+                                    <p class="text-sm text-gray-600 mb-2">1.5-2 years</p>
+                                    <div class="text-xs text-gray-500">
+                                        <p class="mb-1">• Subjunctive</p>
+                                        <p class="mb-1">• Business French</p>
+                                        <p>• Idioms</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="roadmap-step bg-white rounded-lg p-4 shadow-md border-l-4 border-purple-500">
+                                <div class="text-center">
+                                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                        <span class="text-purple-600 font-bold">C1</span>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 mb-2">Expert</h4>
+                                    <p class="text-sm text-gray-600 mb-2">2+ years</p>
+                                    <div class="text-xs text-gray-500">
+                                        <p class="mb-1">• Native fluency</p>
+                                        <p class="mb-1">• Literature</p>
+                                        <p>• Professional</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Language Exams Section -->
+        <div class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-4">
+                    Official Language Certifications
+                </h2>
+                <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                    Get internationally recognized certificates to validate your language skills and boost your career
+                </p>
+                
+                <!-- Exam Tabs -->
+                <div class="flex justify-center mb-8">
+                    <div class="bg-gray-100 rounded-lg p-1 shadow-lg flex flex-col sm:flex-row w-full sm:w-auto">
+                        <button class="exam-tab active px-4 sm:px-6 py-3 rounded-md font-semibold transition-all text-sm sm:text-base" data-exam="japanese">
+                            <i class="fas fa-torii-gate mr-1 sm:mr-2 text-red-500"></i>JLPT
+                        </button>
+                        <button class="exam-tab px-4 sm:px-6 py-3 rounded-md font-semibold transition-all text-sm sm:text-base" data-exam="german">
+                            <i class="fas fa-beer mr-1 sm:mr-2 text-gray-800"></i>Goethe-Zertifikat
+                        </button>
+                        <button class="exam-tab px-4 sm:px-6 py-3 rounded-md font-semibold transition-all text-sm sm:text-base" data-exam="french">
+                            <i class="fas fa-wine-glass mr-1 sm:mr-2 text-blue-600"></i>DELF/DALF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Exam Content -->
+                <div class="exam-content">
+                    <!-- Japanese JLPT -->
+                    <div id="japanese-exam" class="exam-panel active">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div class="bg-red-50 border border-red-200 rounded-lg p-6">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-red-500 text-white p-3 rounded-lg mr-4">
+                                        <i class="fas fa-torii-gate text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-bold text-gray-800">JLPT (Japanese-Language Proficiency Test)</h3>
+                                        <p class="text-sm text-gray-600">Internationally recognized Japanese certification</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 mb-4">
+                                    Assesses and certifies Japanese language proficiency for non-native speakers. 
+                                    Tests reading, listening, grammar, and vocabulary across 5 levels from N5 (beginner) to N1 (advanced).
+                                </p>
+                                
+                                <div class="grid grid-cols-2 gap-4 mb-4">
+                                    <div class="bg-white p-3 rounded border">
+                                        <h4 class="font-semibold text-gray-800 mb-2">Levels</h4>
+                                        <p class="text-sm text-gray-600">N5 → N4 → N3 → N2 → N1</p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded border">
+                                        <h4 class="font-semibold text-gray-800 mb-2">Skills Tested</h4>
+                                        <p class="text-sm text-gray-600">Reading, Listening, Grammar, Vocabulary</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white border border-gray-200 rounded-lg p-6">
+                                <h4 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-map-marker-alt text-red-500 mr-2"></i>
+                                    Exam Details in India
+                                </h4>
+                                
+                                <div class="space-y-4">
+                                    <div>
+                                        <h5 class="font-semibold text-gray-800 mb-2">📍 Cities</h5>
+                                        <p class="text-sm text-gray-600">Delhi, Mumbai, Bangalore, Chennai, Hyderabad, Kolkata, Pune, Ahmedabad</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <h5 class="font-semibold text-gray-800 mb-2">📅 Exam Dates</h5>
+                                        <p class="text-sm text-gray-600">Twice a year: July & December</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <h5 class="font-semibold text-gray-800 mb-2">🏢 Conducted by</h5>
+                                        <p class="text-sm text-gray-600">Japan Foundation, India</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <h5 class="font-semibold text-gray-800 mb-2">💰 Exam Fee</h5>
+                                        <p class="text-sm text-gray-600">All levels: ₹1,800</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <h5 class="font-semibold text-gray-800 mb-2">📝 Registration</h5>
+                                        <p class="text-sm text-gray-600">Opens 2-3 months before exam. Online or at test centers.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- German Goethe-Zertifikat -->
+                    <div id="german-exam" class="exam-panel">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-gray-800 text-white p-3 rounded-lg mr-4">
+                                        <i class="fas fa-beer text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-bold text-gray-800">Goethe-Zertifikat</h3>
+                                        <p class="text-sm text-gray-600">Internationally recognized German certification</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 mb-4">
+                                    Internationally recognized test to assess and certify German-language proficiency of non-native speakers. 
+                                    Evaluates reading, writing, listening, and speaking skills across 6 levels from A1 to C2.
+                                </p>
+                                
+                                <div class="grid grid-cols-2 gap-4 mb-4">
+                                    <div class="bg-white p-3 rounded border">
+                                        <h4 class="font-semibold text-gray-800 mb-2">Levels</h4>
+                                        <p class="text-sm text-gray-600">A1 → A2 → B1 → B2 → C1 → C2</p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded border">
+                                        <h4 class="font-semibold text-gray-800 mb-2">Skills Tested</h4>
+                                        <p class="text-sm text-gray-600">Reading, Writing, Listening, Speaking</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white border border-gray-200 rounded-lg p-6">
+                                <h4 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-map-marker-alt text-gray-800 mr-2"></i>
+                                    Exam Details in India
+                                </h4>
+                                
+                                <div class="space-y-4">
+                                    <div>
+                                        <h5 class="font-semibold text-gray-800 mb-2">📍 Cities</h5>
+                                        <p class="text-sm text-gray-600">New Delhi, Mumbai, Pune, Chennai, Kolkata, Bangalore</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <h5 class="font-semibold text-gray-800 mb-2">📅 Exam Dates</h5>
+                                        <p class="text-sm text-gray-600">Multiple times a year (varies by level and city)</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <h5 class="font-semibold text-gray-800 mb-2">🏢 Conducted by</h5>
+                                        <p class="text-sm text-gray-600">Goethe-Institut (Max Mueller Bhavan)</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <h5 class="font-semibold text-gray-800 mb-2">💰 Exam Fee</h5>
+                                        <div class="text-sm text-gray-600 space-y-1">
+                                            <p>A1, A2: ₹8,000–₹9,000</p>
+                                            <p>B1, B2: ₹10,000–₹12,000</p>
+                                            <p>C1, C2: ₹12,000–₹14,000</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <h5 class="font-semibold text-gray-800 mb-2">📝 Registration</h5>
+                                        <p class="text-sm text-gray-600">Register 1-2 months in advance. Online or at exam center.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- French DELF/DALF -->
+                    <div id="french-exam" class="exam-panel">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-blue-600 text-white p-3 rounded-lg mr-4">
+                                        <i class="fas fa-wine-glass text-2xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-bold text-gray-800">DELF/DALF</h3>
+                                        <p class="text-sm text-gray-600">Internationally recognized French certification</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 mb-4">
+                                    Internationally recognized tests to assess and certify French-language proficiency. 
+                                    DELF covers A1-B2 levels, DALF covers C1-C2 levels. Evaluates reading, writing, listening, and speaking skills.
+                                </p>
+                                
+                                <div class="grid grid-cols-2 gap-4 mb-4">
+                                    <div class="bg-white p-3 rounded border">
+                                        <h4 class="font-semibold text-gray-800 mb-2">Levels</h4>
+                                        <p class="text-sm text-gray-600">DELF: A1→A2→B1→B2<br>DALF: C1→C2</p>
+                                    </div>
+                                    <div class="bg-white p-3 rounded border">
+                                        <h4 class="font-semibold text-gray-800 mb-2">Skills Tested</h4>
+                                        <p class="text-sm text-gray-600">Reading, Writing, Listening, Speaking</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white border border-gray-200 rounded-lg p-6">
+                                <h4 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                                    <i class="fas fa-map-marker-alt text-blue-600 mr-2"></i>
+                                    Exam Details in India
+                                </h4>
+                                
+                                <div class="space-y-4">
+                                    <div>
+                                        <h5 class="font-semibold text-gray-800 mb-2">📍 Cities</h5>
+                                        <p class="text-sm text-gray-600">New Delhi, Mumbai, Pune, Chennai, Kolkata, Bangalore, Hyderabad, Ahmedabad</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <h5 class="font-semibold text-gray-800 mb-2">📅 Exam Dates</h5>
+                                        <p class="text-sm text-gray-600">3-4 times a year: March, June, September, December</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <h5 class="font-semibold text-gray-800 mb-2">🏢 Conducted by</h5>
+                                        <p class="text-sm text-gray-600">Alliance Française network</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <h5 class="font-semibold text-gray-800 mb-2">💰 Exam Fee</h5>
+                                        <div class="text-sm text-gray-600 space-y-1">
+                                            <p>DELF A1, A2: ₹5,000–₹6,500</p>
+                                            <p>DELF B1, B2: ₹6,500–₹8,000</p>
+                                            <p>DALF C1, C2: ₹8,500–₹10,000</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <h5 class="font-semibold text-gray-800 mb-2">📝 Registration</h5>
+                                        <p class="text-sm text-gray-600">Opens 1-2 months before exam. Online or at exam center.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Testimonials -->
         <div class="section-bg py-16">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">
                     What Our Students Say
                 </h2>
-                <div class="grid md:grid-cols-3 gap-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <div class="bg-white p-6 rounded-lg shadow-lg">
                         <div class="flex mb-4">
                             <i class="fas fa-star text-yellow-500"></i>
@@ -379,129 +1010,822 @@
     </section>
 
     <!-- Courses Page -->
-    <section id="courses" class="py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">
-                Our Language Courses
-            </h2>
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Japanese Course -->
-                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover transition-all duration-300">
-                    <div class="bg-red-500 text-white p-6 text-center">
-                        <i class="fas fa-torii-gate text-4xl mb-4"></i>
-                        <h3 class="text-2xl font-bold">Japanese</h3>
-                        <p class="text-red-100">日本語を学ぼう</p>
-                    </div>
-                    <div class="p-6">
-                        <div class="space-y-4">
-                            <div class="flex justify-between">
-                                <span class="font-semibold">Levels:</span>
-                                <span>Beginner to Advanced</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="font-semibold">Duration:</span>
-                                <span>6 months per level</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="font-semibold">Mode:</span>
-                                <span>Online & Offline</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="font-semibold">Fees:</span>
+   <section id="courses" class="py-16"> 
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">
+            Our Language Courses
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- Japanese Course -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover transition-all duration-300">
+                <div class="bg-red-500 text-white p-6 text-center">
+                    <i class="fas fa-torii-gate text-4xl mb-4"></i>
+                    <h3 class="text-2xl font-bold">Japanese</h3>
+                    <p class="text-red-100">日本語を学ぼう</p>
+                </div>
+                <div class="p-6">
+                    <div class="space-y-4">
+                        
+                        <div class="border-b pb-3">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-semibold">Level JLPT N5</span>
                                 <span class="text-green-600 font-bold">₹18,000</span>
                             </div>
+                            <div class="text-sm text-gray-600">
+                                <span>Duration: 3-4 months</span>
+                            </div>
                         </div>
-                        <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded">
-                            <p class="text-yellow-800 font-semibold text-center">
-                                <i class="fas fa-gift mr-2"></i>
-                                Free Demo Class Available!
-                            </p>
+                        
+                        <div class="border-b pb-3">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-semibold">Level JLPT N4</span>
+                                <span class="text-green-600 font-bold">₹20,000</span>
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                <span>Duration: 4-5 months</span>
+                            </div>
                         </div>
-                       <button class="enroll-btn w-full mt-6 bg-red-500 text-white py-3 rounded-lg font-semibold hover:bg-red-600 transition-colors">
-    Enroll Now
-</button>
+                        
+                        <div class="border-b pb-3">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-semibold">Level JLPT N3</span>
+                                <span class="text-green-600 font-bold">₹22,000</span>
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                <span>Duration: 5-6 months</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between pt-2">
+                            <span class="font-semibold">Mode:</span>
+                            <span>Online & Offline</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded">
+                        <p class="text-yellow-800 font-semibold text-center">
+                            <i class="fas fa-gift mr-2"></i>
+                            Free Demo Class Available!
+                        </p>
+                    </div>
+                    <button class="enroll-btn w-full mt-6 bg-red-500 text-white py-3 rounded-lg font-semibold hover:bg-red-600 transition-colors">
+                        Enroll Now
+                    </button>
+                </div>
+            </div>
 
+            <!-- German Course (Already Updated) -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover transition-all duration-300">
+                <div class="bg-black text-white p-6 text-center">
+                    <i class="fas fa-beer text-4xl mb-4"></i>
+                    <h3 class="text-2xl font-bold">German</h3>
+                    <p class="text-gray-300">Deutsch lernen</p>
+                </div>
+                <div class="p-6">
+                    <div class="space-y-4">
+                        <div class="border-b pb-3">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-semibold">Level A1</span>
+                                <span class="text-green-600 font-bold">₹18,000</span>
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                <span>Duration: 3-4 months</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border-b pb-3">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-semibold">Level A2</span>
+                                <span class="text-green-600 font-bold">₹20,000</span>
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                <span>Duration: 4-5 months</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border-b pb-3">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-semibold">Level A3</span>
+                                <span class="text-green-600 font-bold">₹22,000</span>
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                <span>Duration: 5-6 months</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between pt-2">
+                            <span class="font-semibold">Mode:</span>
+                            <span>Online & Offline</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded">
+                        <p class="text-yellow-800 font-semibold text-center">
+                            <i class="fas fa-gift mr-2"></i>
+                            Free Demo Class Available!
+                        </p>
+                    </div>
+                    <button class="enroll-btn w-full mt-6 bg-black text-white py-3 rounded-lg font-semibold hover:bg-gray-800 transition-colors">
+                        Enroll Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- French Course -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover transition-all duration-300">
+                <div class="bg-blue-600 text-white p-6 text-center">
+                    <i class="fas fa-wine-glass text-4xl mb-4"></i>
+                    <h3 class="text-2xl font-bold">French</h3>
+                    <p class="text-blue-100">Apprendre le français</p>
+                </div>
+                <div class="p-6">
+                    <div class="space-y-4">
+                        
+                        <div class="border-b pb-3">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-semibold">Level A1</span>
+                                <span class="text-green-600 font-bold">₹18,000</span>
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                <span>Duration: 3-4 months</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border-b pb-3">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-semibold">Level A2</span>
+                                <span class="text-green-600 font-bold">₹20,000</span>
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                <span>Duration: 4-5 months</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border-b pb-3">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-semibold">Level A3</span>
+                                <span class="text-green-600 font-bold">₹22,000</span>
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                <span>Duration: 5-6 months</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between pt-2">
+                            <span class="font-semibold">Mode:</span>
+                            <span>Online & Offline</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded">
+                        <p class="text-yellow-800 font-semibold text-center">
+                            <i class="fas fa-gift mr-2"></i>
+                            Free Demo Class Available!
+                        </p>
+                    </div>
+                    <button class="enroll-btn w-full mt-6 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                        Enroll Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Language Details Section -->
+    <section id="language-details" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-4">
+                Why Learn These Languages?
+            </h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+                Discover the career opportunities, cultural benefits, and practical advantages of learning Japanese, German, and French
+            </p>
+            
+            <div class="space-y-4">
+                <!-- German Accordion -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+                    <button class="accordion-btn w-full px-6 py-4 bg-gradient-to-r from-gray-50 to-white text-left flex justify-between items-center hover:bg-gray-50 transition-colors" data-target="german-content">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-black text-white p-3 rounded-lg">
+                                <i class="fas fa-beer text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">German Language</h3>
+                                <p class="text-sm text-gray-600">Gateway to Europe's strongest economy</p>
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-down text-gray-400 transform transition-transform duration-300"></i>
+                    </button>
+                    <div id="german-content" class="accordion-content hidden px-6 py-6 bg-gray-50">
+                        <div class="prose max-w-none">
+                            <!-- Introduction -->
+                            <div class="mb-8">
+                                <h4 class="text-lg font-bold text-gray-800 mb-3">Why German?</h4>
+                                <p class="text-gray-600">In today's competitive world, learning an additional language can give you a major career advantage. Among global languages, German stands out for its strong economy, rich culture, and high demand for skilled professionals in both India and Germany.</p>
+                            </div>
+
+                            <!-- Top Benefits -->
+                            <div class="mb-8">
+                                <h4 class="text-lg font-bold text-gray-800 mb-4">Top 6 Career Benefits</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="bg-blue-100 p-2 rounded">
+                                                <i class="fas fa-building text-blue-600"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-gray-800 mb-2">High Salary Jobs in MNCs</h5>
+                                                <p class="text-sm text-gray-600 mb-2">Work with top companies like Siemens, Bosch, Volkswagen, BMW, and SAP</p>
+                                                <ul class="text-xs text-gray-500 space-y-1">
+                                                    <li>• Translator / Interpreter</li>
+                                                    <li>• Project Coordinator</li>
+                                                    <li>• Bilingual Engineer</li>
+                                                    <li>• International Sales Executive</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="bg-green-100 p-2 rounded">
+                                                <i class="fas fa-plane text-green-600"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-gray-800 mb-2">Direct Jobs in Germany</h5>
+                                                <p class="text-sm text-gray-600">After reaching B1/B2 level, work in Germany through Ausbildung or Skilled Worker visa</p>
+                                                <p class="text-xs text-gray-500 mt-2">Sectors: IT, Engineering, Nursing, Hospitality, Automotive</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="bg-purple-100 p-2 rounded">
+                                                <i class="fas fa-laptop-code text-purple-600"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-gray-800 mb-2">Freelancing & Remote Work</h5>
+                                                <p class="text-sm text-gray-600">Translation, content writing, online tutoring, and virtual assistance for German clients</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="bg-yellow-100 p-2 rounded">
+                                                <i class="fas fa-graduation-cap text-yellow-600"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-gray-800 mb-2">Study in Germany</h5>
+                                                <p class="text-sm text-gray-600">Tuition-free education with DAAD scholarships and part-time work opportunities</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="bg-red-100 p-2 rounded">
+                                                <i class="fas fa-hotel text-red-600"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-gray-800 mb-2">Tourism & Hospitality</h5>
+                                                <p class="text-sm text-gray-600">Opportunities in travel companies, hotels, trade fairs, and international exhibitions</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="bg-indigo-100 p-2 rounded">
+                                                <i class="fas fa-handshake text-indigo-600"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-gray-800 mb-2">India-Germany Business</h5>
+                                                <p class="text-sm text-gray-600">Growing demand in engineering, renewable energy, and manufacturing sectors</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- IT Professionals -->
+                            <div class="mb-8 bg-blue-50 p-6 rounded-lg border border-blue-200">
+                                <h4 class="text-lg font-bold text-gray-800 mb-3 flex items-center">
+                                    <i class="fas fa-code text-blue-600 mr-2"></i>
+                                    Why IT Professionals Should Learn German
+                                </h4>
+                                <p class="text-gray-600 mb-3">Germany is one of the biggest IT markets in Europe but faces a shortage of skilled workers. If you have coding + German skills, you can:</p>
+                                <ul class="text-gray-600 space-y-2 ml-4">
+                                    <li>• Get onsite opportunities in Germany</li>
+                                    <li>• Work on German client projects in India</li>
+                                    <li>• Earn higher salaries as a bilingual specialist</li>
+                                </ul>
+                                <p class="text-sm text-gray-700 mt-3 font-semibold">Example roles: Bilingual Developer, SAP Consultant, System Engineer, QA/Localization Tester</p>
+                            </div>
+
+                            <!-- Language Levels -->
+                            <div class="mb-8">
+                                <h4 class="text-lg font-bold text-gray-800 mb-4">Learning Path (Goethe/CEFR Levels)</h4>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full border-collapse">
+                                        <thead>
+                                            <tr class="bg-gray-800 text-white">
+                                                <th class="border border-gray-300 px-4 py-2 text-left">Level</th>
+                                                <th class="border border-gray-300 px-4 py-2 text-left">Purpose</th>
+                                                <th class="border border-gray-300 px-4 py-2 text-left">Duration</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="bg-white">
+                                            <tr>
+                                                <td class="border border-gray-300 px-4 py-2 font-semibold">A1</td>
+                                                <td class="border border-gray-300 px-4 py-2">Basic introduction, travel needs</td>
+                                                <td class="border border-gray-300 px-4 py-2">3–4 months</td>
+                                            </tr>
+                                            <tr class="bg-gray-50">
+                                                <td class="border border-gray-300 px-4 py-2 font-semibold">A2</td>
+                                                <td class="border border-gray-300 px-4 py-2">Everyday conversation, basic workplace use</td>
+                                                <td class="border border-gray-300 px-4 py-2">6–8 months</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border border-gray-300 px-4 py-2 font-semibold">B1</td>
+                                                <td class="border border-gray-300 px-4 py-2">Intermediate, job-ready level</td>
+                                                <td class="border border-gray-300 px-4 py-2">10–12 months</td>
+                                            </tr>
+                                            <tr class="bg-gray-50">
+                                                <td class="border border-gray-300 px-4 py-2 font-semibold">B2</td>
+                                                <td class="border border-gray-300 px-4 py-2">Business communication, visa jobs</td>
+                                                <td class="border border-gray-300 px-4 py-2">1.5–2 years</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border border-gray-300 px-4 py-2 font-semibold">C1</td>
+                                                <td class="border border-gray-300 px-4 py-2">Advanced professional fluency</td>
+                                                <td class="border border-gray-300 px-4 py-2">2+ years</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p class="text-sm text-blue-600 font-semibold mt-3"><i class="fas fa-info-circle mr-1"></i>Minimum job level: B1/B2</p>
+                            </div>
+
+                            <!-- Who Can Learn -->
+                            <div class="mb-8">
+                                <h4 class="text-lg font-bold text-gray-800 mb-4">Who Can Learn German?</h4>
+                                <div class="grid md:grid-cols-3 gap-3">
+                                    <div class="bg-white border border-gray-200 p-3 rounded-lg text-center">
+                                        <i class="fas fa-user-graduate text-2xl text-blue-600 mb-2"></i>
+                                        <p class="text-sm font-semibold text-gray-800">Students</p>
+                                        <p class="text-xs text-gray-600">Higher education & scholarships</p>
+                                    </div>
+                                    <div class="bg-white border border-gray-200 p-3 rounded-lg text-center">
+                                        <i class="fas fa-briefcase text-2xl text-green-600 mb-2"></i>
+                                        <p class="text-sm font-semibold text-gray-800">Graduates</p>
+                                        <p class="text-xs text-gray-600">New career opportunities</p>
+                                    </div>
+                                    <div class="bg-white border border-gray-200 p-3 rounded-lg text-center">
+                                        <i class="fas fa-laptop text-2xl text-purple-600 mb-2"></i>
+                                        <p class="text-sm font-semibold text-gray-800">IT Professionals</p>
+                                        <p class="text-xs text-gray-600">European projects & onsite</p>
+                                    </div>
+                                    <div class="bg-white border border-gray-200 p-3 rounded-lg text-center">
+                                        <i class="fas fa-home text-2xl text-pink-600 mb-2"></i>
+                                        <p class="text-sm font-semibold text-gray-800">Housewives</p>
+                                        <p class="text-xs text-gray-600">Work-from-home freelancing</p>
+                                    </div>
+                                    <div class="bg-white border border-gray-200 p-3 rounded-lg text-center">
+                                        <i class="fas fa-plane-departure text-2xl text-orange-600 mb-2"></i>
+                                        <p class="text-sm font-semibold text-gray-800">Travel Lovers</p>
+                                        <p class="text-xs text-gray-600">Explore German culture</p>
+                                    </div>
+                                    <div class="bg-white border border-gray-200 p-3 rounded-lg text-center">
+                                        <i class="fas fa-users text-2xl text-indigo-600 mb-2"></i>
+                                        <p class="text-sm font-semibold text-gray-800">Everyone!</p>
+                                        <p class="text-xs text-gray-600">Personal enrichment</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Conclusion -->
+                            <div class="bg-gradient-to-r from-gray-800 to-gray-900 text-white p-6 rounded-lg text-center">
+                                <p class="text-lg font-semibold mb-2">"German is not just a language – it's a bridge to Europe."</p>
+                                <p class="text-sm opacity-90">It opens doors to a powerful economy, rich culture, and global career growth — whether you dream of working in Berlin or excelling in India.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- German Course -->
-                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover transition-all duration-300">
-                    <div class="bg-black text-white p-6 text-center">
-                        <i class="fas fa-beer text-4xl mb-4"></i>
-                        <h3 class="text-2xl font-bold">German</h3>
-                        <p class="text-gray-300">Deutsch lernen</p>
-                    </div>
-                    <div class="p-6">
-                        <div class="space-y-4">
-                            <div class="flex justify-between">
-                                <span class="font-semibold">Levels:</span>
-                                <span>A1 to C2</span>
+                <!-- Japanese Accordion (Placeholder) -->
+                <!-- Japanese Accordion -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+                    <button class="accordion-btn w-full px-6 py-4 bg-gradient-to-r from-gray-50 to-white text-left flex justify-between items-center hover:bg-gray-50 transition-colors" data-target="japanese-content">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-red-500 text-white p-3 rounded-lg">
+                                <i class="fas fa-torii-gate text-2xl"></i>
                             </div>
-                            <div class="flex justify-between">
-                                <span class="font-semibold">Duration:</span>
-                                <span>4 months per level</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="font-semibold">Mode:</span>
-                                <span>Online & Offline</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="font-semibold">Fees:</span>
-                                <span class="text-green-600 font-bold">₹15,000</span>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">Japanese Language</h3>
+                                <p class="text-sm text-gray-600">Connect with Japan's innovative culture and tech industry</p>
                             </div>
                         </div>
-                        <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded">
-                            <p class="text-yellow-800 font-semibold text-center">
-                                <i class="fas fa-gift mr-2"></i>
-                                Free Demo Class Available!
-                            </p>
+                        <i class="fas fa-chevron-down text-gray-400 transform transition-transform duration-300"></i>
+                    </button>
+                    <div id="japanese-content" class="accordion-content hidden px-6 py-6 bg-gray-50">
+                        <div class="prose max-w-none">
+                            <!-- Introduction -->
+                            <div class="mb-8">
+                                <h4 class="text-lg font-bold text-gray-800 mb-3">Why Japanese?</h4>
+                                <p class="text-gray-600">Learning Japanese can significantly boost your career opportunities in both India and Japan, connecting you with one of the world's most technologically advanced nations and its rich cultural heritage.</p>
+                            </div>
+
+                            <!-- Top Benefits -->
+                            <div class="mb-8">
+                                <h4 class="text-lg font-bold text-gray-800 mb-4">Top 6 Career Benefits</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="bg-blue-100 p-2 rounded">
+                                                <i class="fas fa-building text-blue-600"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-gray-800 mb-2">High Salary Jobs in MNCs</h5>
+                                                <p class="text-sm text-gray-600 mb-2">Work with companies like TCS, Infosys, Wipro, and HCL with Japanese expertise</p>
+                                                <ul class="text-xs text-gray-500 space-y-1">
+                                                    <li>• Translator / Interpreter</li>
+                                                    <li>• Project Coordinator</li>
+                                                    <li>• Bilingual Engineer</li>
+                                                    <li>• Japanese Support Specialist</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="bg-green-100 p-2 rounded">
+                                                <i class="fas fa-plane text-green-600"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-gray-800 mb-2">Direct Jobs in Japan</h5>
+                                                <p class="text-sm text-gray-600">After JLPT N4/N3, work legally in Japan through various programs</p>
+                                                <p class="text-xs text-gray-500 mt-2">Sectors: IT, Caregiving, Agriculture, Manufacturing, Hospitality</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="bg-purple-100 p-2 rounded">
+                                                <i class="fas fa-laptop-code text-purple-600"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-gray-800 mb-2">Freelancing & Remote Work</h5>
+                                                <p class="text-sm text-gray-600">Translation, subtitling, script/content writing for Japanese clients</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="bg-yellow-100 p-2 rounded">
+                                                <i class="fas fa-graduation-cap text-yellow-600"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-gray-800 mb-2">Study in Japan</h5>
+                                                <p class="text-sm text-gray-600">MEXT and other scholarships available with part-time work opportunities</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="bg-red-100 p-2 rounded">
+                                                <i class="fas fa-film text-red-600"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-gray-800 mb-2">Anime, Manga & Games</h5>
+                                                <p class="text-sm text-gray-600">Career opportunities in localization, dubbing, and script editing</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="bg-indigo-100 p-2 rounded">
+                                                <i class="fas fa-handshake text-indigo-600"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-gray-800 mb-2">India-Japan Business</h5>
+                                                <p class="text-sm text-gray-600">Increasing demand for bilingual professionals in growing business relations</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- IT Professionals -->
+                            <div class="mb-8 bg-blue-50 p-6 rounded-lg border border-blue-200">
+                                <h4 class="text-lg font-bold text-gray-800 mb-3 flex items-center">
+                                    <i class="fas fa-code text-blue-600 mr-2"></i>
+                                    Why IT Professionals Should Learn Japanese
+                                </h4>
+                                <p class="text-gray-600 mb-3">Japan lacks English-speaking developers. If you have coding + Japanese skills, you can:</p>
+                                <ul class="text-gray-600 space-y-2 ml-4">
+                                    <li>• Get onsite opportunities in Japan</li>
+                                    <li>• Work on Japanese client projects in India</li>
+                                    <li>• Earn a higher salary as a bilingual expert</li>
+                                </ul>
+                                <p class="text-sm text-gray-700 mt-3 font-semibold">Example roles: Bilingual Developer, Bridge System Engineer, QA Analyst, Localization Tester</p>
+                            </div>
+
+                            <!-- Language Levels -->
+                            <div class="mb-8">
+                                <h4 class="text-lg font-bold text-gray-800 mb-4">Learning Path (JLPT Levels)</h4>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full border-collapse">
+                                        <thead>
+                                            <tr class="bg-red-600 text-white">
+                                                <th class="border border-gray-300 px-4 py-2 text-left">Level</th>
+                                                <th class="border border-gray-300 px-4 py-2 text-left">Purpose</th>
+                                                <th class="border border-gray-300 px-4 py-2 text-left">Duration</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="bg-white">
+                                            <tr>
+                                                <td class="border border-gray-300 px-4 py-2 font-semibold">N5</td>
+                                                <td class="border border-gray-300 px-4 py-2">Basic travel needs</td>
+                                                <td class="border border-gray-300 px-4 py-2">3–4 months</td>
+                                            </tr>
+                                            <tr class="bg-gray-50">
+                                                <td class="border border-gray-300 px-4 py-2 font-semibold">N4</td>
+                                                <td class="border border-gray-300 px-4 py-2">Everyday conversation</td>
+                                                <td class="border border-gray-300 px-4 py-2">6–8 months</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border border-gray-300 px-4 py-2 font-semibold">N3</td>
+                                                <td class="border border-gray-300 px-4 py-2">Job-ready level (minimum for jobs)</td>
+                                                <td class="border border-gray-300 px-4 py-2">10–12 months</td>
+                                            </tr>
+                                            <tr class="bg-gray-50">
+                                                <td class="border border-gray-300 px-4 py-2 font-semibold">N2</td>
+                                                <td class="border border-gray-300 px-4 py-2">Business communication</td>
+                                                <td class="border border-gray-300 px-4 py-2">1.5–2 years</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border border-gray-300 px-4 py-2 font-semibold">N1</td>
+                                                <td class="border border-gray-300 px-4 py-2">Professional fluency</td>
+                                                <td class="border border-gray-300 px-4 py-2">2+ years</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p class="text-sm text-blue-600 font-semibold mt-3"><i class="fas fa-info-circle mr-1"></i>Minimum job level: N3</p>
+                            </div>
+
+                            <!-- Who Can Learn -->
+                            <div class="mb-8">
+                                <h4 class="text-lg font-bold text-gray-800 mb-4">Who Can Learn Japanese?</h4>
+                                <div class="grid md:grid-cols-3 gap-3">
+                                    <div class="bg-white border border-gray-200 p-3 rounded-lg text-center">
+                                        <i class="fas fa-user-graduate text-2xl text-blue-600 mb-2"></i>
+                                        <p class="text-sm font-semibold text-gray-800">Students</p>
+                                        <p class="text-xs text-gray-600">Career boost & scholarships</p>
+                                    </div>
+                                    <div class="bg-white border border-gray-200 p-3 rounded-lg text-center">
+                                        <i class="fas fa-briefcase text-2xl text-green-600 mb-2"></i>
+                                        <p class="text-sm font-semibold text-gray-800">Graduates</p>
+                                        <p class="text-xs text-gray-600">Job opportunities</p>
+                                    </div>
+                                    <div class="bg-white border border-gray-200 p-3 rounded-lg text-center">
+                                        <i class="fas fa-laptop text-2xl text-purple-600 mb-2"></i>
+                                        <p class="text-sm font-semibold text-gray-800">IT Professionals</p>
+                                        <p class="text-xs text-gray-600">Onsite projects in Japan</p>
+                                    </div>
+                                    <div class="bg-white border border-gray-200 p-3 rounded-lg text-center">
+                                        <i class="fas fa-home text-2xl text-pink-600 mb-2"></i>
+                                        <p class="text-sm font-semibold text-gray-800">Housewives/Freelancers</p>
+                                        <p class="text-xs text-gray-600">Translation jobs from home</p>
+                                    </div>
+                                    <div class="bg-white border border-gray-200 p-3 rounded-lg text-center">
+                                        <i class="fas fa-dragon text-2xl text-orange-600 mb-2"></i>
+                                        <p class="text-sm font-semibold text-gray-800">Anime Lovers</p>
+                                        <p class="text-xs text-gray-600">Turn passion into career</p>
+                                    </div>
+                                    <div class="bg-white border border-gray-200 p-3 rounded-lg text-center">
+                                        <i class="fas fa-users text-2xl text-indigo-600 mb-2"></i>
+                                        <p class="text-sm font-semibold text-gray-800">Everyone!</p>
+                                        <p class="text-xs text-gray-600">Cultural enrichment</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Conclusion -->
+                            <div class="bg-gradient-to-r from-red-600 to-red-700 text-white p-6 rounded-lg text-center">
+                                <p class="text-lg font-semibold mb-2">"Japanese is not just a language – it's an opportunity."</p>
+                                <p class="text-sm opacity-90">It opens doors to Japan, its fascinating culture, and exceptional career growth opportunities worldwide.</p>
+                            </div>
                         </div>
-                       <button class="enroll-btn w-full mt-6 bg-black text-white py-3 rounded-lg font-semibold hover:bg-gray-800 transition-colors">
-    Enroll Now
-</button>
                     </div>
                 </div>
 
-                <!-- French Course -->
-                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover transition-all duration-300">
-                    <div class="bg-blue-600 text-white p-6 text-center">
-                        <i class="fas fa-wine-glass text-4xl mb-4"></i>
-                        <h3 class="text-2xl font-bold">French</h3>
-                        <p class="text-blue-100">Apprendre le français</p>
-                    </div>
-                    <div class="p-6">
-                        <div class="space-y-4">
-                            <div class="flex justify-between">
-                                <span class="font-semibold">Levels:</span>
-                                <span>A1 to C2</span>
+                <!-- French Accordion (Placeholder) -->
+               <div class="border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+                    <button class="accordion-btn w-full px-6 py-4 bg-gradient-to-r from-gray-50 to-white text-left flex justify-between items-center hover:bg-gray-50 transition-colors" data-target="french-content">
+                        <div class="flex items-center space-x-4">
+                            <div class="bg-blue-600 text-white p-3 rounded-lg">
+                                <i class="fas fa-wine-glass text-2xl"></i>
                             </div>
-                            <div class="flex justify-between">
-                                <span class="font-semibold">Duration:</span>
-                                <span>4 months per level</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="font-semibold">Mode:</span>
-                                <span>Online & Offline</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="font-semibold">Fees:</span>
-                                <span class="text-green-600 font-bold">₹15,000</span>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">French Language</h3>
+                                <p class="text-sm text-gray-600">Master the language of diplomacy and culture</p>
                             </div>
                         </div>
-                        <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded">
-                            <p class="text-yellow-800 font-semibold text-center">
-                                <i class="fas fa-gift mr-2"></i>
-                                Free Demo Class Available!
-                            </p>
-                        </div>
-                        <button class="enroll-btn w-full mt-6 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
-    Enroll Now
-</button>
+                        <i class="fas fa-chevron-down text-gray-400 transform transition-transform duration-300"></i>
+                    </button>
+                    <div id="french-content" class="accordion-content hidden px-6 py-6 bg-gray-50">
+                        <div class="prose max-w-none">
+                            <!-- Introduction -->
+                            <div class="mb-8">
+                                <h4 class="text-lg font-bold text-gray-800 mb-3">Why French?</h4>
+                                <p class="text-gray-600">In today's globalized world, learning an extra language can give you a strong edge in your career. Among international languages, French is highly valued because it is spoken in over 29 countries and is an official language of the United Nations, European Union, and many global organizations.</p>
+                            </div>
+
+                            <!-- Top Benefits -->
+                            <div class="mb-8">
+                                <h4 class="text-lg font-bold text-gray-800 mb-4">Top 6 Career Benefits</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="bg-blue-100 p-2 rounded">
+                                                <i class="fas fa-building text-blue-600"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-gray-800 mb-2">High Salary Jobs in MNCs</h5>
+                                                <p class="text-sm text-gray-600 mb-2">Work with France-based and Francophone companies like Capgemini, L'Oréal, Renault, Airbus, BNP Paribas, and Dassault</p>
+                                                <ul class="text-xs text-gray-500 space-y-1">
+                                                    <li>• Translator / Interpreter</li>
+                                                    <li>• Project Coordinator</li>
+                                                    <li>• Bilingual Customer Support</li>
+                                                    <li>• International Sales Executive</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="bg-green-100 p-2 rounded">
+                                                <i class="fas fa-plane text-green-600"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-gray-800 mb-2">Direct Jobs in Francophone Countries</h5>
+                                                <p class="text-sm text-gray-600">With B1/B2 level, apply for jobs in France, Canada (Quebec), Belgium, Switzerland, and African countries</p>
+                                                <p class="text-xs text-gray-500 mt-2">Sectors: IT, Hospitality, Aviation, Tourism, International Trade</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="bg-purple-100 p-2 rounded">
+                                                <i class="fas fa-laptop-code text-purple-600"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-gray-800 mb-2">Freelancing & Remote Work</h5>
+                                                <p class="text-sm text-gray-600">Translation, subtitling, content writing, online tutoring, and business communication for French clients</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="bg-yellow-100 p-2 rounded">
+                                                <i class="fas fa-graduation-cap text-yellow-600"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-gray-800 mb-2">Study in France</h5>
+                                                <p class="text-sm text-gray-600">Excellent higher education with EIFFEL and Campus France scholarships, low or no tuition fees</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="bg-red-100 p-2 rounded">
+                                                <i class="fas fa-hotel text-red-600"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-gray-800 mb-2">Tourism, Fashion & International Relations</h5>
+                                                <p class="text-sm text-gray-600">Paris is the global hub for fashion, luxury brands, and diplomacy</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-white p-4 rounded-lg border border-gray-200">
+                                        <div class="flex items-start space-x-3">
+                                            <div class="bg-indigo-100 p-2 rounded">
+                                                <i class="fas fa-handshake text-indigo-600"></i>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-semibold text-gray-800 mb-2">India-France Business Relations</h5>
+                                                <p class="text-sm text-gray-600">Collaboration in defense, space technology, and renewable energy creating demand for bilingual professionals</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- IT Professionals -->
+                            <div class="mb-8 bg-blue-50 p-6 rounded-lg border border-blue-200">
+                                <h4 class="text-lg font-bold text-gray-800 mb-3 flex items-center">
+                                    <i class="fas fa-code text-blue-600 mr-2"></i>
+                                    Why IT Professionals Should Learn French
+                                </h4>
+                                <p class="text-gray-600 mb-3">France has a strong IT sector but a shortage of English-speaking developers. If you have coding + French skills, you can:</p>
+                                <ul class="text-gray-600 space-y-2 ml-4">
+                                    <li>• Get onsite opportunities in France or Canada</li>
+                                    <li>• Work on French client projects in India</li>
+                                    <li>• Earn a higher salary as a bilingual IT expert</li>
+                                </ul>
+                                <p class="text-sm text-gray-700 mt-3 font-semibold">Example roles: Bilingual Developer, Localization Tester, Business Analyst, SAP/ERP Consultant</p>
+                            </div>
+
+                            <!-- Language Levels -->
+                            <div class="mb-8">
+                                <h4 class="text-lg font-bold text-gray-800 mb-4">Learning Path (DELF/DALF – CEFR Levels)</h4>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full border-collapse">
+                                        <thead>
+                                            <tr class="bg-blue-600 text-white">
+                                                <th class="border border-gray-300 px-4 py-2 text-left">Level</th>
+                                                <th class="border border-gray-300 px-4 py-2 text-left">Purpose</th>
+                                                <th class="border border-gray-300 px-4 py-2 text-left">Duration</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="bg-white">
+                                            <tr>
+                                                <td class="border border-gray-300 px-4 py-2 font-semibold">A1</td>
+                                                <td class="border border-gray-300 px-4 py-2">Basic introduction, travel needs</td>
+                                                <td class="border border-gray-300 px-4 py-2">3–4 months</td>
+                                            </tr>
+                                            <tr class="bg-gray-50">
+                                                <td class="border border-gray-300 px-4 py-2 font-semibold">A2</td>
+                                                <td class="border border-gray-300 px-4 py-2">Everyday conversation, simple work use</td>
+                                                <td class="border border-gray-300 px-4 py-2">6–8 months</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border border-gray-300 px-4 py-2 font-semibold">B1</td>
+                                                <td class="border border-gray-300 px-4 py-2">Intermediate, job-ready level</td>
+                                                <td class="border border-gray-300 px-4 py-2">10–12 months</td>
+                                            </tr>
+                                            <tr class="bg-gray-50">
+                                                <td class="border border-gray-300 px-4 py-2 font-semibold">B2</td>
+                                                <td class="border border-gray-300 px-4 py-2">Business communication, visa jobs</td>
+                                                <td class="border border-gray-300 px-4 py-2">1.5–2 years</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="border border-gray-300 px-4 py-2 font-semibold">C1</td>
+                                                <td class="border border-gray-300 px-4 py-2">Advanced professional fluency</td>
+                                                <td class="border border-gray-300 px-4 py-2">2+ years</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p class="text-sm text-blue-600 font-semibold mt-3"><i class="fas fa-info-circle mr-1"></i>Minimum job level: B1/B2</p>
+                            </div>
+
+                            <!-- Who Can Learn -->
+                            <div class="mb-8">
+                                <h4 class="text-lg font-bold text-gray-800 mb-4">Who Can Learn French?</h4>
+                                <div class="grid md:grid-cols-3 gap-3">
+                                    <div class="bg-white border border-gray-200 p-3 rounded-lg text-center">
+                                        <i class="fas fa-user-graduate text-2xl text-blue-600 mb-2"></i>
+                                        <p class="text-sm font-semibold text-gray-800">Students</p>
+                                        <p class="text-xs text-gray-600">Scholarships & studies in France/Canada</p>
+                                    </div>
+                                    <div class="bg-white border border-gray-200 p-3 rounded-lg text-center">
+                                        <i class="fas fa-briefcase text-2xl text-green-600 mb-2"></i>
+                                        <p class="text-sm font-semibold text-gray-800">Graduates</p>
+                                        <p class="text-xs text-gray-600">New career openings in MNCs</p>
+                                    </div>
+                                    <div class="bg-white border border-gray-200 p-3 rounded-lg text-center">
+                                        <i class="fas fa-laptop text-2xl text-purple-600 mb-2"></i>
+                                        <p class="text-sm font-semibold text-gray-800">IT Professionals</p>
+                                        <p class="text-xs text-gray-600">French/European projects</p>
+                                    </div>
+                                    <div class="bg-white border border-gray-200 p-3 rounded-lg text-center">
+                                        <i class="fas fa-home text-2xl text-pink-600 mb-2"></i>
+                                        <p class="text-sm font-semibold text-gray-800">Housewives/Freelancers</p>
+                                        <p class="text-xs text-gray-600">Translation/freelance work from home</p>
+                                    </div>
+                                    
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+   
+
 
     <!-- About Us Page -->
     <section id="about" class="section-bg py-16">
@@ -511,40 +1835,25 @@
             </h2>
             
             <!-- About Content -->
-            <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
-                <div>
-                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Our Story</h3>
-                    <p class="text-gray-600 mb-4">
+            <div class="max-w-4xl mx-auto mb-16">
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Our Story</h3>
+                    <p class="text-gray-600 mb-4 text-center">
                         ForeignVerse is a modern language institute based in Indore, dedicated to making foreign language learning fun, effective, and accessible. We believe that language is the key to unlocking global opportunities and cultural understanding.
                     </p>
-                    <p class="text-gray-600 mb-4">
+                    <p class="text-gray-600 mb-4 text-center">
                         Our mission is to help students develop fluency in Japanese, German, and French through innovative teaching methods, experienced instructors, and a supportive learning environment. We combine traditional language teaching with modern technology to create an immersive learning experience.
                     </p>
-                    <p class="text-gray-600">
+                    <p class="text-gray-600 text-center">
                         Whether you're learning for career advancement, travel, or personal enrichment, ForeignVerse is here to guide you on your language learning journey.
                     </p>
-                </div>
-                <div class="bg-white p-8 rounded-lg shadow-lg">
-                    <div class="aspect-w-16 aspect-h-9">
-                        <!-- Replace with your welcome video: welcome-video.mp4 -->
-                        <video controls class="w-full h-64 rounded-lg" poster="https://imaages.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
-                            <source src="welcome-video.mp4" type="video/mp4">
-                            <div class="w-full h-64 bg-gradient-to-br from-blue-400 to-purple-600 rounded-lg flex items-center justify-center">
-                                <div class="text-white text-center">
-                                    <i class="fas fa-play-circle text-6xl mb-4"></i>
-                                    <p class="text-lg font-semibold">Welcome Video</p>
-                                    <p class="text-sm opacity-75">(Replace with welcome-video.mp4)</p>
-                                </div>
-                            </div>
-                        </video>
-                    </div>
                 </div>
             </div>
 
             <!-- Meet the Founders -->
             <div class="mb-16">
                 <h3 class="text-2xl font-bold text-center text-gray-800 mb-12">Meet the Founders</h3>
-                <div class="grid md:grid-cols-2 gap-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div class="bg-white p-8 rounded-lg shadow-lg text-center">
                         <!-- Replace with Pavan's photo: pavan-founder.jpg -->
                         <div class="w-32 h-32 rounded-full mx-auto mb-6 overflow-hidden">
@@ -552,10 +1861,10 @@
                                  alt="Pavan - Co-Founder" 
                                  class="w-full h-full object-cover">
                         </div>
-                        <h4 class="text-xl font-bold text-gray-800 mb-2">Pavan</h4>
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">Pawan Kumar</h4>
                         <p class="text-blue-600 mb-4">Director</p>
                         <p class="text-gray-600">
-                            Passionate about languages and education, Pavan brings years of experience in language pedagogy and a vision for making quality language education accessible to everyone.
+                            Passionate about languages and education, Pawan brings years of experience in language pedagogy and a vision for making quality language education accessible to everyone.
                         </p>
                     </div>
                     <div class="bg-white p-8 rounded-lg shadow-lg text-center">
@@ -565,7 +1874,7 @@
                                  alt="Atharv - Co-Founder" 
                                  class="w-full h-full object-cover">
                         </div>
-                        <h4 class="text-xl font-bold text-gray-800 mb-2">Atharv</h4>
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">Atharv Patel</h4>
                         <p class="text-purple-600 mb-4">Co-Founder</p>
                         <p class="text-gray-600">
                             With a background in technology and education, Atharv focuses on creating innovative learning experiences that combine traditional teaching with modern methodologies.
@@ -593,7 +1902,7 @@
             <!-- Gallery -->
             <div>
                 <h3 class="text-2xl font-bold text-center text-gray-800 mb-12">Our Gallery</h3>
-                <div class="grid md:grid-cols-3 gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                     <!-- Replace with gallery-1.jpg -->
                     <div class="rounded-lg h-48 overflow-hidden shadow-lg">
                         <img src="gallery1.jpg" 
@@ -714,7 +2023,7 @@
             <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">
                 Contact Us
             </h2>
-            <div class="grid md:grid-cols-2 gap-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
                 <!-- Contact Information -->
                 <div>
                     <h3 class="text-2xl font-bold text-gray-800 mb-6">Get In Touch</h3>
@@ -803,7 +2112,7 @@
     <!-- Footer -->
     <footer class="bg-gray-800 text-white py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-4 gap-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
                 <div>
                     <h3 class="text-2xl font-bold mb-4">ForeignVerse</h3>
                     <p class="text-gray-300 mb-4">
@@ -911,7 +2220,7 @@
     <div class="bg-white p-6 rounded-lg max-w-sm text-center shadow-lg">
         <h3 class="text-lg font-bold mb-4">Enrollment Information</h3>
         <p class="text-gray-700">Please contact <strong>7999224999</strong> to get enrolled.</p>
-        <button onclick="closeModal()" class="mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+        <button onclick="closeEnrollModal()" class="mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
             OK
         </button>
     </div>
@@ -971,167 +2280,254 @@
   });
 </script>
     <script>
-        // Mobile menu toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
 
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+                // Close mobile menu if open
+                mobileMenu.classList.add('hidden');
+            }
+        });
+    });
+
+    // Active navigation highlighting
+    function updateActiveNav() {
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        let current = '';
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (pageYOffset >= sectionTop - 200) {
+                current = section.getAttribute('id');
+            }
+        });
+        
+        navLinks.forEach(link => {
+            link.classList.remove('nav-active');
+            if (link.getAttribute('href') === `#${current}`) {
+                link.classList.add('nav-active');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', updateActiveNav);
+    
+    // Carousel functionality
+    const carousel = document.getElementById('carousel');
+    const carouselItems = document.querySelectorAll('.carousel-item');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    
+    let currentSlide = 0;
+    
+    function showSlide(index) {
+        carouselItems.forEach((item, i) => {
+            item.classList.toggle('active', i === index);
+        });
+    }
+    
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % carouselItems.length;
+        showSlide(currentSlide);
+    }
+    
+    function prevSlide() {
+        currentSlide = (currentSlide - 1 + carouselItems.length) % carouselItems.length;
+        showSlide(currentSlide);
+    }
+    
+    nextBtn.addEventListener('click', nextSlide);
+    prevBtn.addEventListener('click', prevSlide);
+    
+    // Auto-advance carousel
+    setInterval(nextSlide, 5000);
+    
+    // Registration form handling
+    const registrationForm = document.getElementById('registration-form');
+    const successMessage = document.getElementById('success-message');
+    
+    registrationForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Get form data
+        const formData = {
+            fullName: document.getElementById('fullName').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            language: document.getElementById('language').value,
+            mode: document.querySelector('input[name="mode"]:checked')?.value,
+            comments: document.getElementById('comments').value
+        };
+        
+        // Simulate form submission
+        console.log('Registration submitted:', formData);
+        
+        // Show success message
+        successMessage.classList.remove('hidden');
+        registrationForm.reset();
+        
+        // Hide success message after 5 seconds
+        setTimeout(() => {
+            successMessage.classList.add('hidden');
+        }, 5000);
+    });
+
+    // Enrollment modal functions
+    function openModal() {
+        const modal = document.getElementById('enrollModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeEnrollModal() {
+        const modal = document.getElementById('enrollModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+    // Attach event listeners to all enroll buttons
+    document.querySelectorAll('.enroll-btn').forEach(button => {
+        button.addEventListener('click', openModal);
+    });
+    
+    // Contact form handling
+    const contactForm = document.getElementById('contact-form');
+    const contactSuccess = document.getElementById('contact-success');
+    
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Get form data
+        const formData = {
+            name: document.getElementById('contactName').value,
+            email: document.getElementById('contactEmail').value,
+            subject: document.getElementById('subject').value,
+            message: document.getElementById('message').value
+        };
+        
+        // Simulate form submission
+        console.log('Contact form submitted:', formData);
+        
+        // Show success message
+        contactSuccess.classList.remove('hidden');
+        contactForm.reset();
+        
+        // Hide success message after 5 seconds
+        setTimeout(() => {
+            contactSuccess.classList.add('hidden');
+        }, 5000);
+    });
+    
+    // Accordion functionality for language details
+    function initAccordion() {
+        const accordionButtons = document.querySelectorAll('.accordion-btn');
+        console.log('Found accordion buttons:', accordionButtons.length);
+
+        accordionButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
                 e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                    // Close mobile menu if open
-                    mobileMenu.classList.add('hidden');
+                console.log('Accordion button clicked');
+                
+                const targetId = this.getAttribute('data-target');
+                const targetContent = document.getElementById(targetId);
+                const icon = this.querySelector('i.fa-chevron-down');
+
+                console.log('Target ID:', targetId);
+                console.log('Target content:', targetContent);
+                console.log('Icon:', icon);
+
+                if (targetContent && icon) {
+                    // Toggle the clicked accordion
+                    targetContent.classList.toggle('hidden');
+                    icon.classList.toggle('rotate-180');
+                    console.log('Accordion toggled');
+                } else {
+                    console.log('Missing target content or icon');
                 }
             });
         });
+    }
 
-        // Active navigation highlighting
-        function updateActiveNav() {
-            const sections = document.querySelectorAll('section[id]');
-            const navLinks = document.querySelectorAll('.nav-link');
-            
-            let current = '';
-            
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (pageYOffset >= sectionTop - 200) {
-                    current = section.getAttribute('id');
-                }
+    // Initialize accordion when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAccordion);
+    } else {
+        initAccordion();
+    }
+
+    // Roadmap tab functionality
+    function initRoadmap() {
+        const roadmapTabs = document.querySelectorAll('.roadmap-tab');
+        const roadmapPanels = document.querySelectorAll('.roadmap-panel');
+
+        roadmapTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const targetLanguage = this.getAttribute('data-language');
+                
+                // Remove active class from all tabs and panels
+                roadmapTabs.forEach(t => t.classList.remove('active'));
+                roadmapPanels.forEach(p => p.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding panel
+                this.classList.add('active');
+                document.getElementById(targetLanguage + '-roadmap').classList.add('active');
             });
-            
-            navLinks.forEach(link => {
-                link.classList.remove('nav-active');
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.classList.add('nav-active');
-                }
-            });
-        }
-
-        window.addEventListener('scroll', updateActiveNav);
-        
-        // Carousel functionality
-        const carousel = document.getElementById('carousel');
-        const carouselItems = document.querySelectorAll('.carousel-item');
-        const prevBtn = document.getElementById('prev-btn');
-        const nextBtn = document.getElementById('next-btn');
-        
-        let currentSlide = 0;
-        
-        function showSlide(index) {
-            carouselItems.forEach((item, i) => {
-                item.classList.toggle('active', i === index);
-            });
-        }
-        
-        function nextSlide() {
-            currentSlide = (currentSlide + 1) % carouselItems.length;
-            showSlide(currentSlide);
-        }
-        
-        function prevSlide() {
-            currentSlide = (currentSlide - 1 + carouselItems.length) % carouselItems.length;
-            showSlide(currentSlide);
-        }
-        
-        nextBtn.addEventListener('click', nextSlide);
-        prevBtn.addEventListener('click', prevSlide);
-        
-        // Auto-advance carousel
-        setInterval(nextSlide, 5000);
-        
-        // Registration form handling
-        const registrationForm = document.getElementById('registration-form');
-        const successMessage = document.getElementById('success-message');
-        
-        registrationForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            
-            // Get form data
-            const formData = {
-                fullName: document.getElementById('fullName').value,
-                email: document.getElementById('email').value,
-                phone: document.getElementById('phone').value,
-                language: document.getElementById('language').value,
-                mode: document.querySelector('input[name="mode"]:checked')?.value,
-                comments: document.getElementById('comments').value
-            };
-            
-            // Simulate form submission
-            console.log('Registration submitted:', formData);
-            
-            // Show success message
-            successMessage.classList.remove('hidden');
-            registrationForm.reset();
-            
-            // Hide success message after 5 seconds
-            setTimeout(() => {
-                successMessage.classList.add('hidden');
-            }, 5000);
-
-
-            
         });
+    }
 
-        function openModal() {
-    const modal = document.getElementById('enrollModal');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex'); // Add this line to make it visible
-}
+    // Initialize roadmap when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initRoadmap);
+    } else {
+        initRoadmap();
+    }
 
-function closeModal() {
-    const modal = document.getElementById('enrollModal');
-    modal.classList.add('hidden');
-    modal.classList.remove('flex'); // Add this line for clean state
-}
+    // Exam tab functionality
+    function initExamTabs() {
+        const examTabs = document.querySelectorAll('.exam-tab');
+        const examPanels = document.querySelectorAll('.exam-panel');
 
-// Attach event listeners to all enroll buttons
-document.querySelectorAll('.enroll-btn').forEach(button => {
-    button.addEventListener('click', openModal);
-});
-
-     
-        
-        // Contact form handling
-        const contactForm = document.getElementById('contact-form');
-        const contactSuccess = document.getElementById('contact-success');
-        
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            
-            // Get form data
-            const formData = {
-                name: document.getElementById('contactName').value,
-                email: document.getElementById('contactEmail').value,
-                subject: document.getElementById('subject').value,
-                message: document.getElementById('message').value
-            };
-            
-            // Simulate form submission
-            console.log('Contact form submitted:', formData);
-            
-            // Show success message
-            contactSuccess.classList.remove('hidden');
-            contactForm.reset();
-            
-            // Hide success message after 5 seconds
-            setTimeout(() => {
-                contactSuccess.classList.add('hidden');
-            }, 5000);
+        examTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const targetExam = this.getAttribute('data-exam');
+                
+                // Remove active class from all tabs and panels
+                examTabs.forEach(t => t.classList.remove('active'));
+                examPanels.forEach(p => p.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding panel
+                this.classList.add('active');
+                document.getElementById(targetExam + '-exam').classList.add('active');
+            });
         });
-        
-        // Initialize
-        updateActiveNav();
-    </script>
+    }
+
+    // Initialize exam tabs when DOM is ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initExamTabs);
+    } else {
+        initExamTabs();
+    }
+    
+    // Initialize
+    updateActiveNav();
+</script>
 </body>
 </html>
